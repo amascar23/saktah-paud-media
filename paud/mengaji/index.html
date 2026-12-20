@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saktah Tarbiyah - Mengaji PAUD/KB</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="../../shared/game-engine.js"></script>
+  <script>
+    SaktahGame.init({
+      title: "Mengaji PAUD/KB (Per Tema)",
+      subtitle: "5 mekanik interaktif per tema · Mute default",
+      themes: [
+        {
+          name: "Salam & Hijaiyah Awal",
+          goal: "Mengenal salam, basmalah, dan huruf visual Alif-Ba.",
+          items: [
+            { symbol: "ا", label: "Alif", clue: "Huruf pertama hijaiyah" },
+            { symbol: "ب", label: "Ba", clue: "Huruf bertitik satu di bawah" },
+            { symbol: "🤲", label: "Basmalah", clue: "Ucapan sebelum mulai" }
+          ],
+          story: [
+            { icon: "👋", text: "Safa memberi salam sebelum masuk ruang belajar." },
+            { icon: "📖", text: "Safa membaca basmalah lalu menunjuk huruf Alif." }
+          ]
+        },
+        {
+          name: "Doa & Adab Harian",
+          goal: "Membiasakan doa tidur, makan, dan adab salim.",
+          items: [
+            { symbol: "🌙", label: "Doa Tidur", clue: "Dibaca sebelum memejamkan mata" },
+            { symbol: "🍽️", label: "Adab Makan", clue: "Duduk tenang dan berdoa" },
+            { symbol: "🤝", label: "Salim", clue: "Menyapa ayah, ibu, dan guru" }
+          ],
+          story: [
+            { icon: "🍽️", text: "Waktunya makan siang, duduk manis dulu ya." },
+            { icon: "🌙", text: "Malam tiba, waktunya berdoa sebelum tidur." }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

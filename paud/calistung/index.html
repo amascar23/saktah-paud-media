@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saktah Tarbiyah - Calistung PAUD/KB</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="../../shared/game-engine.js"></script>
+  <script>
+    SaktahGame.init({
+      title: "Calistung PAUD/KB (Per Tema)",
+      subtitle: "Warna, bentuk, dan hitung benda 1-3 · Mute default",
+      themes: [
+        {
+          name: "Warna & Bentuk Dasar",
+          goal: "Mengenali lingkaran, kotak, dan warna ceria.",
+          items: [
+            { symbol: "🔴", label: "Lingkaran Merah", clue: "Bentuk bulat seperti bola" },
+            { symbol: "🟦", label: "Kotak Biru", clue: "Bentuk empat sisi sama" },
+            { symbol: "🟡", label: "Kuning Ceria", clue: "Warna cerah matahari" }
+          ],
+          story: [
+            { icon: "🎨", text: "Raka memilih krayon biru untuk menggambar kotak." },
+            { icon: "⚽", text: "Bola merah menggelinding pelan membentuk lingkaran." }
+          ]
+        },
+        {
+          name: "Hitung Benda 1-3",
+          goal: "Menghitung jumlah benda konkret secara santai.",
+          items: [
+            { symbol: "🍎", label: "Satu Apel", clue: "Jumlah 1 benda" },
+            { symbol: "🐣", label: "Dua Anak Ayam", clue: "Jumlah 2 benda" },
+            { symbol: "⭐", label: "Tiga Bintang", clue: "Jumlah 3 benda" }
+          ],
+          story: [
+            { icon: "🍎", text: "Ada 1 apel di atas piring." },
+            { icon: "⭐", text: "Hitung bersama: 1, 2, 3 bintang." }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
