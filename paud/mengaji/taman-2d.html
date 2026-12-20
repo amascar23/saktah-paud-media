@@ -1,0 +1,280 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Saktah Tarbiyah - Taman Mengaji 2D (PAUD/KB)</title>
+  <style>
+    :root { --cream:#FAF7F2; --card:#FFFDF9; --cloud:#DCEBFA; --sage:#DCEAE2; --butter:#F7EBC9; --ink:#23312B; --accent:#2F5D4B; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+      background:var(--cream); color:var(--ink); padding:14px;
+      display:flex; flex-direction:column; align-items:center; gap:12px;
+    }
+    .bar {
+      width:100%; max-width:900px; background:var(--card); border-radius:20px; padding:12px 18px;
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;
+      border:1px solid rgba(47,93,75,.14); box-shadow:0 8px 20px rgba(35,49,43,.06);
+    }
+    .btn {
+      border:0; border-radius:14px; padding:9px 14px; font-weight:700; cursor:pointer;
+      background:var(--cloud); color:var(--ink); text-decoration:none; font-size:13px;
+    }
+    .btn.primary { background:var(--accent); color:#fff; }
+    canvas {
+      width:100%; max-width:900px; height:auto; aspect-ratio:16/9;
+      border-radius:24px; border:2px solid rgba(47,93,75,.16);
+      box-shadow:0 16px 36px rgba(35,49,43,.08); background:#DCEBFA; display:block;
+    }
+    .pad {
+      width:100%; max-width:900px; display:flex; justify-content:space-between; align-items:center; gap:10px;
+    }
+    .pad-group { display:flex; gap:10px; }
+    .ctrl {
+      width:62px; height:54px; border:0; border-radius:18px; font-size:22px; font-weight:800;
+      background:var(--card); color:var(--accent); box-shadow:0 6px 14px rgba(35,49,43,.1);
+      cursor:pointer; user-select:none; touch-action:manipulation;
+    }
+    .ctrl:active { transform:translateY(2px); background:var(--sage); }
+    .status { font-weight:700; font-size:14px; color:var(--accent); text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div>
+      <strong>Taman Mengaji 2D</strong> · <span id="goal">Kumpulkan 3 pos: Alif, Ba, Basmalah (0/3)</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="./">Kembali ke Tema</a>
+      <button class="btn" id="muteBtn">Suara: OFF (Mute)</button>
+      <button class="btn primary" id="resetBtn">Main Lagi</button>
+    </div>
+  </div>
+
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <div class="pad">
+    <div class="pad-group">
+      <button class="ctrl" id="leftBtn" aria-label="Kiri">←</button>
+      <button class="ctrl" id="rightBtn" aria-label="Kanan">→</button>
+    </div>
+    <div class="status" id="msg">Gerakkan Safa ke pos bercahaya! (Panah keyboard / tombol)</div>
+    <button class="ctrl" id="jumpBtn" aria-label="Lompat" style="width:92px;font-size:15px;">Lompat</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const msgEl = document.getElementById("msg");
+    const goalEl = document.getElementById("goal");
+    const muteBtn = document.getElementById("muteBtn");
+
+    let muted = localStorage.getItem("saktah_muted_default_v1") !== "false";
+    let audioCtx = null;
+
+    function updateMuteUI() {
+      muteBtn.textContent = muted ? "Suara: OFF (Mute)" : "Suara: ON";
+      muteBtn.classList.toggle("primary", !muted);
+    }
+    updateMuteUI();
+
+    function playTone(freq, dur = 0.2, delay = 0) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.value = freq;
+        const t = audioCtx.currentTime + delay;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.1, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t); o.stop(t + dur + 0.02);
+      } catch (_) {}
+    }
+
+    function speak(text) {
+      if (muted || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "id-ID"; u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    muteBtn.onclick = () => {
+      muted = !muted;
+      localStorage.setItem("saktah_muted_default_v1", String(muted));
+      updateMuteUI();
+      if (!muted) playTone(659.25, 0.16);
+    };
+
+    const GROUND = 420;
+    const keys = { left: false, right: false };
+    let player, items, particles, clouds, t = 0;
+
+    function resetGame() {
+      player = { x: 110, y: GROUND, vx: 0, vy: 0, w: 46, h: 64, onGround: true, facing: 1 };
+      items = [
+        { x: 300, y: GROUND - 78, sym: "ا", label: "Alif", color: "#DCEAE2", got: false },
+        { x: 545, y: GROUND - 135, sym: "ب", label: "Ba", color: "#F7EBC9", got: false },
+        { x: 800, y: GROUND - 88, sym: "🤲", label: "Basmalah", color: "#FFFDF9", got: false }
+      ];
+      particles = [];
+      clouds = [{ x: 120, y: 90, s: 1 }, { x: 480, y: 70, s: 1.2 }, { x: 780, y: 120, s: 0.9 }];
+      msgEl.textContent = "Gerakkan Safa ke pos bercahaya! (Panah keyboard / tombol)";
+      goalEl.textContent = "Kumpulkan 3 pos: Alif, Ba, Basmalah (0/3)";
+    }
+    resetGame();
+
+    function jump() {
+      if (player.onGround) {
+        player.vy = -14.2;
+        player.onGround = false;
+        playTone(440, 0.14);
+      }
+    }
+
+    function spawnBurst(x, y) {
+      for (let i = 0; i < 14; i++) {
+        const a = (Math.PI * 2 * i) / 14;
+        particles.push({
+          x, y, vx: Math.cos(a) * (2.5 + Math.random() * 2.5),
+          vy: Math.sin(a) * (2.5 + Math.random() * 2.5) - 1,
+          life: 1, c: i % 2 ? "#2F5D4B" : "#F4C553"
+        });
+      }
+    }
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === " ") { e.preventDefault(); jump(); }
+    });
+    window.addEventListener("keyup", e => {
+      if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
+    });
+
+    function bindHold(id, prop) {
+      const el = document.getElementById(id);
+      const on = () => keys[prop] = true;
+      const off = () => keys[prop] = false;
+      el.addEventListener("mousedown", on); el.addEventListener("mouseup", off); el.addEventListener("mouseleave", off);
+      el.addEventListener("touchstart", e => { e.preventDefault(); on(); }); el.addEventListener("touchend", off);
+    }
+    bindHold("leftBtn", "left");
+    bindHold("rightBtn", "right");
+    document.getElementById("jumpBtn").addEventListener("mousedown", jump);
+    document.getElementById("jumpBtn").addEventListener("touchstart", e => { e.preventDefault(); jump(); });
+    document.getElementById("resetBtn").onclick = resetGame;
+
+    function drawCloud(x, y, s) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+      ctx.fillStyle = "rgba(255,253,249,0.9)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 26, 0, Math.PI * 2);
+      ctx.arc(28, -8, 32, 0, Math.PI * 2);
+      ctx.arc(58, 0, 24, 0, Math.PI * 2);
+      ctx.fill(); ctx.restore();
+    }
+
+    function drawPlayer() {
+      const bob = player.onGround && Math.abs(player.vx) > 0.2 ? Math.sin(t * 0.25) * 4 : 0;
+      const px = player.x, py = player.y + bob;
+      ctx.save();
+      ctx.fillStyle = "rgba(35,49,43,0.14)";
+      ctx.beginPath(); ctx.ellipse(px, GROUND + 4, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#2F5D4B";
+      ctx.beginPath(); ctx.roundRect(px - 20, py - 44, 40, 40, 16); ctx.fill();
+      ctx.fillStyle = "#F7EBC9";
+      ctx.beginPath(); ctx.arc(px, py - 56, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#DCEAE2";
+      ctx.beginPath(); ctx.arc(px, py - 60, 21, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#23312B";
+      const ex = player.facing * 4;
+      ctx.beginPath(); ctx.arc(px - 5 + ex, py - 55, 2.7, 0, Math.PI * 2); ctx.arc(px + 6 + ex, py - 55, 2.7, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function loop() {
+      t++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const sky = ctx.createLinearGradient(0, 0, 0, GROUND);
+      sky.addColorStop(0, "#CFE4F8"); sky.addColorStop(1, "#FAF7F2");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, canvas.width, GROUND);
+
+      clouds.forEach(c => { c.x += 0.22; if (c.x > canvas.width + 90) c.x = -90; drawCloud(c.x, c.y, c.s); });
+
+      ctx.fillStyle = "#CFE1D7";
+      ctx.beginPath(); ctx.arc(200, GROUND + 10, 180, Math.PI, 0); ctx.arc(760, GROUND + 10, 220, Math.PI, 0); ctx.fill();
+
+      ctx.fillStyle = "#9CC2AE"; ctx.fillRect(0, GROUND, canvas.width, canvas.height - GROUND);
+      ctx.fillStyle = "#2F5D4B"; ctx.fillRect(0, GROUND, canvas.width, 8);
+
+      // pijakan kecil untuk Ba
+      ctx.fillStyle = "#F7EBC9";
+      ctx.beginPath(); ctx.roundRect(475, GROUND - 78, 140, 20, 10); ctx.fill();
+
+      // gerak pemain
+      player.vx = (keys.right ? 4.8 : 0) - (keys.left ? 4.8 : 0);
+      if (player.vx !== 0) player.facing = Math.sign(player.vx);
+      player.x = Math.max(36, Math.min(canvas.width - 36, player.x + player.vx));
+      player.vy += 0.62;
+      player.y += player.vy;
+
+      const onPlat = player.x > 465 && player.x < 625 && player.y >= GROUND - 78 && player.y - player.vy <= GROUND - 78;
+      if (onPlat) { player.y = GROUND - 78; player.vy = 0; player.onGround = true; }
+      else if (player.y >= GROUND) { player.y = GROUND; player.vy = 0; player.onGround = true; }
+
+      // pos item
+      let gotCount = 0;
+      items.forEach(it => {
+        if (it.got) { gotCount++; return; }
+        const floatY = it.y + Math.sin(t * 0.08 + it.x) * 6;
+        ctx.fillStyle = it.color;
+        ctx.strokeStyle = "#2F5D4B";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(it.x, floatY, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#23312B"; ctx.font = "bold 28px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(it.sym, it.x, floatY + 1);
+        ctx.font = "bold 13px system-ui"; ctx.fillStyle = "#2F5D4B";
+        ctx.fillText(it.label, it.x, floatY + 46);
+
+        const dist = Math.hypot(player.x - it.x, (player.y - 34) - floatY);
+        if (dist < 50) {
+          it.got = true;
+          gotCount++;
+          spawnBurst(it.x, floatY);
+          playTone(523.25, 0.14, 0); playTone(783.99, 0.24, 0.12);
+          speak("MasyaAllah, dapat " + it.label);
+          goalEl.textContent = `Kumpulkan 3 pos: Alif, Ba, Basmalah (${gotCount}/3)`;
+          msgEl.textContent = gotCount === 3
+            ? "MasyaAllah hebat! Semua pos Mengaji terkumpul!"
+            : `Dapat ${it.label}! Cari pos berikutnya ya.`;
+        }
+      });
+
+      drawPlayer();
+
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.life -= 0.03;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
