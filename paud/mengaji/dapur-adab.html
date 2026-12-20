@@ -1,0 +1,172 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saktah Tarbiyah - Dapur Adab Makan (PAUD/KB)</title>
+  <style>
+    :root { --cream:#FAF7F2; --card:#FFFDF9; --cloud:#DCEBFA; --sage:#DCEAE2; --butter:#F7EBC9; --ink:#23312B; --muted:#5B6B63; --accent:#2F5D4B; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--cream); color:var(--ink); padding:16px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    .top { background:var(--card); border-radius:24px; padding:16px 22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border:1px solid rgba(47,93,75,.14); box-shadow:0 10px 24px rgba(35,49,43,.06); }
+    .btn { border:0; border-radius:14px; padding:9px 14px; font-weight:700; cursor:pointer; background:var(--cloud); color:var(--ink); text-decoration:none; font-size:13px; }
+    .btn.primary { background:var(--accent); color:#fff; }
+    .scene { margin-top:14px; background:var(--card); border-radius:28px; padding:20px; border:1px solid rgba(47,93,75,.14); box-shadow:0 14px 30px rgba(35,49,43,.06); }
+    .hud { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:#F4F7F5; padding:12px 16px; border-radius:18px; font-weight:700; margin-bottom:14px; }
+    .tray { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
+    @media (max-width:640px) { .tray { grid-template-columns:repeat(2,1fr); } }
+    .tool { border:2px solid rgba(47,93,75,.15); border-radius:20px; padding:14px 10px; text-align:center; background:var(--sage); cursor:pointer; font-weight:700; transition:transform .15s ease, border-color .15s ease; }
+    .tool:nth-child(2) { background:var(--butter); }
+    .tool:nth-child(3) { background:var(--cloud); }
+    .tool:nth-child(4) { background:#EFECE6; }
+    .tool:hover { transform:translateY(-3px); }
+    .tool.done { border-color:var(--accent); opacity:.85; }
+    .msg { margin-top:14px; font-weight:700; color:var(--accent); min-height:24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 style="margin:0;font-size:20px;">Dapur Adab Makan · PAUD/KB</h1>
+        <p style="margin:2px 0 0;color:var(--muted);font-size:13px;">Urutkan langkah adab sampai piring & stiker lengkap</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="./">Menu Mengaji</a>
+        <button class="btn" id="muteBtn">Suara: OFF (Mute)</button>
+        <button class="btn primary" id="resetBtn">Ulangi</button>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="hud">
+        <span id="stepLabel">Langkah 1/4: Cuci tangan dulu ya</span>
+        <span id="stickerBadge">Stiker: Belum ada</span>
+      </div>
+
+      <svg viewBox="0 0 840 340" width="100%" style="border-radius:22px;display:block;background:linear-gradient(180deg,#DCEBFA 0%,#FAF7F2 62%);">
+        <circle cx="710" cy="72" r="34" fill="#F7EBC9"/>
+        <path d="M0 245 Q210 215 420 245 T840 245 L840 340 L0 340 Z" fill="#DCEAE2"/>
+        <rect x="130" y="218" width="580" height="82" rx="26" fill="#C8A98E"/>
+        <rect x="155" y="206" width="530" height="22" rx="11" fill="#FFFDF9"/>
+        <ellipse cx="420" cy="206" rx="112" ry="30" fill="#EFECE6" stroke="#2F5D4B" stroke-width="3"/>
+        <ellipse cx="420" cy="206" rx="74" ry="18" fill="#FFFDF9"/>
+        <g id="foodLayer" opacity="0.22">
+          <circle cx="395" cy="203" r="18" fill="#E88D72"/>
+          <rect x="422" y="192" width="34" height="20" rx="8" fill="#F7EBC9"/>
+        </g>
+        <g id="soapBubble" opacity="0">
+          <circle cx="245" cy="175" r="24" fill="#DCEBFA" stroke="#2F5D4B" stroke-width="2.5"/>
+          <circle cx="272" cy="158" r="12" fill="#FFFDF9"/>
+        </g>
+        <g id="doaBadge" opacity="0">
+          <rect x="330" y="54" width="180" height="44" rx="16" fill="#2F5D4B"/>
+          <text x="420" y="82" text-anchor="middle" fill="#FFFDF9" font-size="18" font-weight="700" font-family="system-ui">Bismillah</text>
+        </g>
+        <g id="doneBadge" opacity="0">
+          <rect x="570" y="112" width="160" height="48" rx="18" fill="#F7EBC9" stroke="#2F5D4B" stroke-width="2.5"/>
+          <text x="650" y="142" text-anchor="middle" fill="#23312B" font-size="17" font-weight="800" font-family="system-ui">★ Alhamdulillah</text>
+        </g>
+      </svg>
+
+      <div class="tray">
+        <button class="tool" data-step="0">1. Cuci Tangan</button>
+        <button class="tool" data-step="1">2. Baca Bismillah</button>
+        <button class="tool" data-step="2">3. Siapkan Makanan</button>
+        <button class="tool" data-step="3">4. Alhamdulillah</button>
+      </div>
+      <div class="msg" id="msg">Klik tombol nomor 1 untuk mulai.</div>
+    </div>
+  </div>
+
+  <script>
+    const muteBtn = document.getElementById("muteBtn");
+    const msgEl = document.getElementById("msg");
+    const stepLabel = document.getElementById("stepLabel");
+    const stickerBadge = document.getElementById("stickerBadge");
+    let muted = localStorage.getItem("saktah_muted_default_v1") !== "false";
+    let audioCtx = null, current = 0;
+
+    const prompts = [
+      ["Langkah 1/4: Cuci tangan dulu ya", "Sabun & air bersih siap! Sekarang klik 2. Baca Bismillah."],
+      ["Langkah 2/4: Baca Bismillah", "MasyaAllah, doa sudah terucap. Klik 3. Siapkan Makanan."],
+      ["Langkah 3/4: Siapkan Makanan", "Makanan tersaji rapi di piring. Klik 4. Alhamdulillah."],
+      ["Selesai! Adab makan lengkap", "Hebat! Stiker Bintang Saktah sudah terkumpul."]
+    ];
+
+    function syncMute() {
+      muteBtn.textContent = muted ? "Suara: OFF (Mute)" : "Suara: ON";
+      muteBtn.classList.toggle("primary", !muted);
+    }
+    syncMute();
+
+    function chime(freq) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.09, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.24);
+      } catch (_) {}
+    }
+
+    function speak(t) {
+      if (muted || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(t);
+        u.lang = "id-ID"; u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    muteBtn.onclick = () => {
+      muted = !muted;
+      localStorage.setItem("saktah_muted_default_v1", String(muted));
+      syncMute();
+      if (!muted) chime(659.25);
+    };
+
+    function resetScene() {
+      current = 0;
+      document.querySelectorAll(".tool").forEach(b => b.classList.remove("done"));
+      document.getElementById("soapBubble").setAttribute("opacity", "0");
+      document.getElementById("doaBadge").setAttribute("opacity", "0");
+      document.getElementById("foodLayer").setAttribute("opacity", "0.22");
+      document.getElementById("doneBadge").setAttribute("opacity", "0");
+      stepLabel.textContent = "Langkah 1/4: Cuci tangan dulu ya";
+      stickerBadge.textContent = "Stiker: Belum ada";
+      msgEl.textContent = "Klik tombol nomor 1 untuk mulai.";
+    }
+    document.getElementById("resetBtn").onclick = resetScene;
+
+    document.querySelectorAll(".tool").forEach(btn => {
+      btn.onclick = () => {
+        const s = Number(btn.dataset.step);
+        if (s !== current) {
+          chime(290);
+          msgEl.textContent = `Urutan adabnya klik nomor ${current + 1} dulu ya.`;
+          return;
+        }
+        btn.classList.add("done");
+        if (s === 0) { document.getElementById("soapBubble").setAttribute("opacity", "1"); chime(523); }
+        if (s === 1) { document.getElementById("doaBadge").setAttribute("opacity", "1"); chime(587); speak("Bismillah"); }
+        if (s === 2) { document.getElementById("foodLayer").setAttribute("opacity", "1"); chime(659); }
+        if (s === 3) {
+          document.getElementById("doneBadge").setAttribute("opacity", "1");
+          stickerBadge.textContent = "Stiker: ★ Adab Makan";
+          chime(784); speak("Alhamdulillah");
+        }
+        stepLabel.textContent = prompts[s][0];
+        msgEl.textContent = prompts[s][1];
+        current = Math.min(4, current + 1);
+      };
+    });
+  </script>
+</body>
+</html>
