@@ -19,35 +19,34 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(180deg, var(--cream) 0%, #F2EDE4 100%);
+      background: linear-gradient(180deg, var(--cream) 0%, #EFE9DF 100%);
       color: var(--ink);
-      padding: 20px;
+      padding: 18px;
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
+    .wrap { max-width: 940px; margin: 0 auto; }
     .hero {
-      background: var(--card);
-      border-radius: 24px;
-      padding: 22px 24px;
+      background: var(--card); border-radius: 24px; padding: 20px 24px;
       border: 1px solid rgba(47,93,75,.12);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      align-items: center;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;
     }
     .hero h1 { margin: 0; font-size: 22px; }
     .hero p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-    .badge {
-      background: var(--sage); color: var(--accent);
-      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill, .btn {
+      border: 0; border-radius: 999px; padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
+    .pill { background: var(--sage); color: var(--accent); }
+    .btn { background: var(--cloud); color: var(--ink); }
+    .btn.primary { background: var(--accent); color: #fff; }
     .months {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
-      gap: 8px; margin: 16px 0 20px;
+      gap: 8px; margin: 14px 0 18px;
     }
     .m-btn {
-      border: 0; border-radius: 16px; padding: 12px 6px;
-      background: var(--cloud); color: var(--ink); font-weight: 700;
-      cursor: pointer; transition: .15s ease;
+      border: 0; border-radius: 16px; padding: 11px 6px;
+      background: var(--cloud); color: var(--ink); font-weight: 700; cursor: pointer;
     }
-    .m-btn.active { background: var(--accent); color: #fff; transform: translateY(-1px); }
+    .m-btn.active { background: var(--accent); color: #fff; }
     .stage {
       background: var(--card); border-radius: 26px; padding: 24px;
       box-shadow: 0 12px 30px rgba(39,51,45,.06);
@@ -55,22 +54,37 @@
     }
     .top-stage { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
     .kur-tag { background: var(--butter); padding: 6px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 18px; }
+    .modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .mode-btn {
+      border: 1px solid rgba(47,93,75,.18); background: #fff; color: var(--ink);
+      border-radius: 14px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--butter); border-color: var(--accent); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 18px; }
     .tile {
       border-radius: 22px; padding: 22px 16px; text-align: center;
       background: var(--sage); cursor: pointer; border: 2px solid transparent;
-      user-select: none; transition: .15s ease;
+      user-select: none; transition: transform .18s ease, box-shadow .18s ease;
     }
+    .tile:hover { transform: translateY(-3px); }
     .tile:nth-child(2) { background: var(--cloud); }
     .tile:nth-child(3) { background: var(--butter); }
-    .tile .big { font-size: 32px; font-weight: 800; display: block; margin-bottom: 6px; }
-    .tile .lbl { font-size: 14px; font-weight: 600; color: var(--muted); }
-    .tile.done { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+    .tile .big { font-size: 36px; font-weight: 800; display: block; margin-bottom: 6px; }
+    .tile .lbl { font-size: 14px; font-weight: 700; }
+    .tile .sub { font-size: 12px; color: var(--muted); margin-top: 4px; display: block; }
+    .tile.done { border-color: var(--accent); box-shadow: 0 8px 18px rgba(47,93,75,.12); }
+    .tile.shake { animation: pop .35s ease; }
+    @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.07)} 100%{transform:scale(1)} }
+    .mission {
+      margin-top: 16px; padding: 14px 16px; border-radius: 18px;
+      background: #F4F7F5; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
+    }
+    .toast { font-size: 13px; font-weight: 700; color: var(--accent); min-height: 20px; }
     .eval-bar {
-      margin-top: 22px; padding-top: 16px; border-top: 1px dashed rgba(39,51,45,.18);
+      margin-top: 20px; padding-top: 16px; border-top: 1px dashed rgba(39,51,45,.18);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;
     }
-    .stars { font-size: 24px; cursor: pointer; }
+    .stars { font-size: 26px; cursor: pointer; }
     .btn-reset {
       border: 1px solid rgba(39,51,45,.2); background: transparent;
       border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 600;
@@ -82,9 +96,13 @@
     <div class="hero">
       <div>
         <h1>Mengaji PAUD/KB (2-3 Tahun)</h1>
-        <p>Saktah Tarbiyah - 1 Link Evaluasi Bulanan (12 Game)</p>
+        <p>Saktah Tarbiyah - 1 Link, 12 Game Evaluasi Bulanan</p>
       </div>
-      <div class="badge" id="progressBadge">0 / 12 Bulan Selesai</div>
+      <div class="controls">
+        <span class="pill" id="progressBadge">0 / 12 Bulan Selesai</span>
+        <button class="btn primary" onclick="playSong()">Lagu Hijaiyah</button>
+        <button class="btn" id="muteBtn" onclick="toggleMute()">Suara: ON</button>
+      </div>
     </div>
 
     <div class="months" id="months"></div>
@@ -97,52 +115,141 @@
         </div>
         <span class="kur-tag" id="kurTag"></span>
       </div>
+
+      <div class="modes">
+        <button class="mode-btn active" id="m-listen" onclick="setMode('listen')">1. Ketuk & Dengar</button>
+        <button class="mode-btn" id="m-match" onclick="setMode('match')">2. Game Tebak Kartu</button>
+        <button class="mode-btn" id="m-adab" onclick="setMode('adab')">3. Kartu Adab & Doa</button>
+      </div>
+
+      <div class="mission" id="missionBox">
+        <div id="missionText" style="font-weight:700;"></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="newTarget()">Acak Soal</button>
+          <button class="btn" onclick="speakMission()">Ulangi Suara</button>
+        </div>
+      </div>
+
       <div class="cards" id="cards"></div>
+      <div class="toast" id="toast"></div>
+
       <div class="eval-bar">
         <div>
           <div style="font-size:13px;font-weight:700;">Evaluasi Bintang Bulan Ini:</div>
           <div class="stars" id="stars"></div>
         </div>
-        <button class="btn-reset" onclick="resetMonth()">Reset Bulan Ini</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="copyReport()">Salin Rekap WA</button>
+          <button class="btn-reset" onclick="resetMonth()">Reset Bulan Ini</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
     const data = [
-      { m: 1, kur: "KUR-33-36", title: "Bulan 1 - Lagu Hijaiyah & Salam", prompt: "Ketuk kartu sambil menyimak salam, basmalah, dan huruf visual.", items: [["ا", "Alif (Lagu & Salam)"], ["ب", "Ba (Visual)"], ["🤲", "Basmalah & Adab"]] },
-      { m: 2, kur: "Roadmap Bln 2", title: "Bulan 2 - Ta-Tsa & Doa Tidur", prompt: "Kenalkan bentuk lembut Ta & Tsa serta doa sebelum tidur.", items: [["ت", "Ta"], ["ث", "Tsa"], ["🌙", "Doa Sebelum Tidur"]] },
-      { m: 3, kur: "Roadmap Bln 3", title: "Bulan 3 - Al-Fatihah 1-4 & Salim", prompt: "Murajaah menirukan ayat awal & adab salim/berbagi.", items: [["1-2", "Al-Fatihah 1-2"], ["3-4", "Al-Fatihah 3-4"], ["🤝", "Salim & Berbagi"]] },
-      { m: 4, kur: "Roadmap Bln 4", title: "Bulan 4 - Jim-Kha & Bangun Tidur", prompt: "Cocokkan kartu Jim, Ha, Kha sambil membiasakan doa bangun tidur.", items: [["ج", "Jim"], ["ح", "Ha"], ["خ", "Kha"]] },
-      { m: 5, kur: "Roadmap Bln 5", title: "Bulan 5 - Dal-Za & Adab Makan", prompt: "Latihan bunyi ringan Dal & Dzal serta adab duduk makan.", items: [["د", "Dal"], ["ذ", "Dzal"], ["🍽️", "Adab Makan"]] },
-      { m: 6, kur: "Evaluasi Sem. 1", title: "Bulan 6 - Apresiasi Semester 1", prompt: "Rayakan usaha anak lewat lagu hijaiyah dan doa harian.", items: [["🎵", "Lagu Hijaiyah"], ["📖", "Doa Harian"], ["⭐", "Apresiasi Sem. 1"]] },
-      { m: 7, kur: "Roadmap Bln 7", title: "Bulan 7 - Al-Fatihah Lengkap", prompt: "Menirukan alur Al-Fatihah dengan tempo tenang & adab bicara.", items: [["ا-ح", "Awal Surat"], ["م-ن", "Akhir Surat"], ["💬", "Adab Bicara"]] },
-      { m: 8, kur: "Roadmap Bln 8", title: "Bulan 8 - Sin-Shad & Berkendara", prompt: "Kenali kartu Sin & Shad serta doa naik kendaraan.", items: [["س", "Sin"], ["ص", "Shad"], ["🚗", "Doa Berkendara"]] },
-      { m: 9, kur: "Roadmap Bln 9", title: "Bulan 9 - Murajaah Alif-Shad", prompt: "Ulang huruf yang sudah akrab dan biasakan hamdalah.", items: [["ا-ب", "Alif-Ba"], ["س-ص", "Sin-Shad"], ["🌿", "Alhamdulillah"]] },
-      { m: 10, kur: "Roadmap Bln 10", title: "Bulan 10 - Tha-Ain & Orang Tua", prompt: "Latihan visual Tha & Ain serta adab sayang orang tua.", items: [["ط", "Tha"], ["ع", "Ain"], ["❤️", "Adab Orang Tua"]] },
-      { m: 11, kur: "Roadmap Bln 11", title: "Bulan 11 - Al-Ikhlas 1-2 & Hujan", prompt: "Menirukan potongan Al-Ikhlas dan doa saat hujan turun.", items: [["١", "Ayat 1"], ["٢", "Ayat 2"], ["🌧️", "Doa Hujan"]] },
-      { m: 12, kur: "Evaluasi Akhir", title: "Bulan 12 - Refleksi & Siap TK A", prompt: "Penutup tahun: apresiasi adab harian dan doa favorit.", items: [["✨", "Adab Harian"], ["🕊️", "Doa Favorit"], ["🎓", "Siap ke TK A"]] }
+      { m: 1, kur: "KUR-33-36", title: "Bulan 1 - Lagu Hijaiyah & Salam", prompt: "Ketuk huruf untuk mendengar bunyi & melatih salam.", items: [["ا", "Alif", "Salam & Alif"], ["ب", "Ba", "Huruf Ba"], ["🤲", "Basmalah", "Bismillahirrahmanirrahim"]] },
+      { m: 2, kur: "Roadmap Bln 2", title: "Bulan 2 - Ta-Tsa & Doa Tidur", prompt: "Kenali bentuk lembut Ta & Tsa serta doa tidur.", items: [["ت", "Ta", "Huruf Ta"], ["ث", "Tsa", "Huruf Tsa"], ["🌙", "Doa Tidur", "Bismika Allahumma"]] },
+      { m: 3, kur: "Roadmap Bln 3", title: "Bulan 3 - Al-Fatihah 1-4 & Salim", prompt: "Murajaah menirukan ayat awal & adab salim.", items: [["1-2", "Al-Fatihah 1-2", "Bismillahirrahmanirrahim"], ["3-4", "Al-Fatihah 3-4", "Maliki yaumiddin"], ["🤝", "Salim", "Assalamualaikum dan salim"]] },
+      { m: 4, kur: "Roadmap Bln 4", title: "Bulan 4 - Jim-Kha & Bangun Tidur", prompt: "Cocokkan kartu Jim, Ha, Kha sambil doa bangun tidur.", items: [["ج", "Jim", "Huruf Jim"], ["ح", "Ha", "Huruf Ha"], ["خ", "Kha", "Huruf Kha"]] },
+      { m: 5, kur: "Roadmap Bln 5", title: "Bulan 5 - Dal-Za & Adab Makan", prompt: "Latihan bunyi ringan Dal & Dzal serta adab makan.", items: [["د", "Dal", "Huruf Dal"], ["ذ", "Dzal", "Huruf Dzal"], ["🍽️", "Adab Makan", "Baca doa sebelum makan"]] },
+      { m: 6, kur: "Evaluasi Sem. 1", title: "Bulan 6 - Apresiasi Semester 1", prompt: "Rayakan usaha anak lewat lagu hijaiyah dan doa harian.", items: [["🎵", "Lagu", "Lagu hijaiyah ceria"], ["📖", "Doa Harian", "Murajaah doa harian"], ["⭐", "Hebat", "MasyaAllah hebat sekali"]] },
+      { m: 7, kur: "Roadmap Bln 7", title: "Bulan 7 - Al-Fatihah Lengkap", prompt: "Menirukan alur Al-Fatihah dengan tempo tenang.", items: [["ا-ح", "Awal Surat", "Ihdinash shirathal mustaqim"], ["م-ن", "Akhir Surat", "Waladh dhallin"], ["💬", "Adab Bicara", "Bicara lembut dan sopan"]] },
+      { m: 8, kur: "Roadmap Bln 8", title: "Bulan 8 - Sin-Shad & Berkendara", prompt: "Kenali kartu Sin & Shad serta doa naik kendaraan.", items: [["س", "Sin", "Huruf Sin"], ["ص", "Shad", "Huruf Shad"], ["🚗", "Berkendara", "Subhanalladzi sakhkhara lana"]] },
+      { m: 9, kur: "Roadmap Bln 9", title: "Bulan 9 - Murajaah Alif-Shad", prompt: "Ulang huruf yang sudah akrab dan biasakan hamdalah.", items: [["ا-ب", "Alif-Ba", "Alif dan Ba"], ["س-ص", "Sin-Shad", "Sin dan Shad"], ["🌿", "Hamdalah", "Alhamdulillahirobbil alamin"]] },
+      { m: 10, kur: "Roadmap Bln 10", title: "Bulan 10 - Tha-Ain & Orang Tua", prompt: "Latihan visual Tha & Ain serta adab sayang orang tua.", items: [["ط", "Tha", "Huruf Tha"], ["ع", "Ain", "Huruf Ain"], ["❤️", "Orang Tua", "Rabbighfirli waliwalidayya"]] },
+      { m: 11, kur: "Roadmap Bln 11", title: "Bulan 11 - Al-Ikhlas 1-2 & Hujan", prompt: "Menirukan potongan Al-Ikhlas dan doa hujan.", items: [["١", "Ayat 1", "Qul huwallahu ahad"], ["٢", "Ayat 2", "Allahush shamad"], ["🌧️", "Doa Hujan", "Allahumma shayyiban nafi'an"]] },
+      { m: 12, kur: "Evaluasi Akhir", title: "Bulan 12 - Refleksi & Siap TK A", prompt: "Penutup tahun: apresiasi adab harian dan doa favorit.", items: [["✨", "Adab Harian", "Adab harian terjaga"], ["🕊️", "Doa Favorit", "Doa favorit anak"], ["🎓", "Siap TK A", "Siap naik ke TK A"]] }
     ];
 
-    const STORAGE_KEY = "saktah_paud_mengaji_v1";
+    const STORAGE_KEY = "saktah_paud_mengaji_v2";
     const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    let active = 0;
+    let active = 0, mode = "listen", targetIdx = 0, muted = false, audioCtx = null;
 
-    function chime() {
+    function getAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function tone(freq = 523.25, dur = 0.22, delay = 0) {
+      if (muted) return;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const ctx = getAudio();
         const o = ctx.createOscillator();
         const g = ctx.createGain();
-        o.type = "sine";
-        o.frequency.value = 523.25;
-        g.gain.setValueAtTime(0.06, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        o.type = "triangle";
+        o.frequency.value = freq;
+        const t = ctx.currentTime + delay;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.11, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
         o.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + 0.26);
+        o.start(t); o.stop(t + dur + 0.02);
       } catch (_) {}
     }
 
+    function playSong() {
+      const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25];
+      notes.forEach((n, i) => tone(n, 0.24, i * 0.26));
+      speak("Alif, Ba, Ta, Tsa, Jim, Ha, Kha");
+    }
+
+    function speak(text) {
+      if (muted || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "id-ID";
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function toggleMute() {
+      muted = !muted;
+      document.getElementById("muteBtn").textContent = muted ? "Suara: OFF" : "Suara: ON";
+      if (!muted) tone(659.25, 0.18);
+    }
+
     function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function newTarget() {
+      targetIdx = Math.floor(Math.random() * 3);
+      updateMission();
+      speakMission();
+    }
+
+    function updateMission() {
+      const cur = data[active];
+      const item = cur.items[targetIdx];
+      const box = document.getElementById("missionBox");
+      const txt = document.getElementById("missionText");
+      if (mode === "match") {
+        box.style.display = "flex";
+        txt.textContent = `Misi Tebak: Cari kartu "${item[1]}" (${item[0]})`;
+      } else if (mode === "adab") {
+        box.style.display = "flex";
+        txt.textContent = `Fokus Adab & Doa: ${item[2]}`;
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    function speakMission() {
+      const cur = data[active];
+      const item = cur.items[targetIdx];
+      speak(mode === "match" ? `Cari kartu ${item[1]}` : item[2]);
+    }
+
+    function setMode(m) {
+      mode = m;
+      ["listen", "match", "adab"].forEach(k =>
+        document.getElementById("m-" + k).classList.toggle("active", k === m)
+      );
+      updateMission();
+      renderCards();
+    }
 
     function render() {
       const mEl = document.getElementById("months");
@@ -156,14 +263,8 @@
       document.getElementById("title").textContent = cur.title;
       document.getElementById("prompt").textContent = cur.prompt;
       document.getElementById("kurTag").textContent = cur.kur;
-
-      document.getElementById("cards").innerHTML = cur.items.map(([big, lbl], idx) => {
-        const ok = rec.done.includes(idx);
-        return `<div class="tile ${ok?'done':''}" onclick="toggleTile(${idx})">
-          <span class="big">${big}</span>
-          <span class="lbl">${lbl} ${ok?'✓':''}</span>
-        </div>`;
-      }).join("");
+      updateMission();
+      renderCards();
 
       document.getElementById("stars").innerHTML = [1,2,3].map(n =>
         `<span onclick="setStar(${n})">${n <= rec.stars ? '★' : '☆'}</span>`
@@ -173,24 +274,77 @@
       document.getElementById("progressBadge").textContent = `${doneMonths} / 12 Bulan Selesai`;
     }
 
-    window.pick = (i) => { active = i; render(); };
-    window.toggleTile = (idx) => {
-      const m = data[active].m;
+    function renderCards() {
+      const cur = data[active];
+      const rec = state[cur.m] || { done: [], stars: 0 };
+      document.getElementById("cards").innerHTML = cur.items.map(([big, lbl, speech], idx) => {
+        const ok = rec.done.includes(idx);
+        const subText = mode === "adab" ? speech : (ok ? "Sudah beres ✓" : "Ketuk untuk dengar");
+        return `<div class="tile ${ok?'done':''}" id="tile-${idx}" onclick="tapTile(${idx})">
+          <span class="big">${big}</span>
+          <span class="lbl">${lbl}</span>
+          <span class="sub">${subText}</span>
+        </div>`;
+      }).join("");
+    }
+
+    window.pick = (i) => { active = i; targetIdx = 0; document.getElementById("toast").textContent = ""; render(); };
+
+    window.tapTile = (idx) => {
+      const cur = data[active];
+      const item = cur.items[idx];
+      const el = document.getElementById("tile-" + idx);
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+
+      const m = cur.m;
       state[m] = state[m] || { done: [], stars: 0 };
-      const i = state[m].done.indexOf(idx);
-      if (i >= 0) state[m].done.splice(i, 1); else { state[m].done.push(idx); chime(); }
+      const toast = document.getElementById("toast");
+
+      if (mode === "match") {
+        if (idx === targetIdx) {
+          if (!state[m].done.includes(idx)) state[m].done.push(idx);
+          tone(659.25, 0.18, 0); tone(880, 0.25, 0.14);
+          speak(`MasyaAllah, betul! Itu ${item[1]}`);
+          toast.textContent = `MasyaAllah, betul! Itu ${item[1]}.`;
+          targetIdx = (targetIdx + 1) % 3;
+          updateMission();
+        } else {
+          tone(330, 0.2, 0);
+          speak(`Coba lagi ya, cari ${cur.items[targetIdx][1]}`);
+          toast.textContent = `Coba lagi ya, cari ${cur.items[targetIdx][1]}.`;
+        }
+      } else {
+        if (!state[m].done.includes(idx)) state[m].done.push(idx);
+        tone(523.25 + idx * 90, 0.2, 0);
+        speak(item[2]);
+        toast.textContent = `${item[1]}: ${item[2]}`;
+      }
       save(); render();
     };
+
     window.setStar = (n) => {
       const m = data[active].m;
       state[m] = state[m] || { done: [], stars: 0 };
       state[m].stars = n;
-      chime(); save(); render();
-    };
-    window.resetMonth = () => {
-      delete state[data[active].m];
+      tone(783.99, 0.25, 0);
       save(); render();
     };
+
+    window.resetMonth = () => {
+      delete state[data[active].m];
+      document.getElementById("toast").textContent = "Progres bulan ini direset.";
+      save(); render();
+    };
+
+    window.copyReport = () => {
+      const cur = data[active];
+      const rec = state[cur.m] || { done: [], stars: 0 };
+      const stars = "★".repeat(rec.stars) + "☆".repeat(3 - rec.stars);
+      const text = `Rekap Saktah Tarbiyah (PAUD/KB)\n${cur.title} (${cur.kur})\nCapaian kartu: ${rec.done.length}/3\nEvaluasi bintang: ${stars}`;
+      navigator.clipboard?.writeText(text);
+      document.getElementById("toast").textContent = "Rekap WA disalin ke clipboard.";
+    };
+
     render();
   </script>
 </body>
